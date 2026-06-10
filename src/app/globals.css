@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-100 text-slate-900 antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* ---------- scrollbar visivel (usada no board do CRM) ---------- */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184) transparent;
+}
+.scroll-thin::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: rgb(148 163 184);
+  border-radius: 9999px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- layout ---------- */
+
+/* gradiente sutil de fundo da area principal */
+.app-bg {
+  background:
+    radial-gradient(1200px 600px at 100% -10%, rgba(16, 185, 129, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(59, 130, 246, 0.07), transparent 55%),
+    #f1f5f9;
+}
+
+/* titulo de pagina padronizado */
+.page-title {
+  @apply text-2xl font-bold tracking-tight text-slate-900;
+}
+.page-subtitle {
+  @apply mt-1 text-sm text-slate-500;
+}
+
+/* ---------- superficies ---------- */
+
+/* cartao premium reutilizavel */
+.card {
+  @apply rounded-2xl border border-slate-200/80 bg-white/90 shadow-soft backdrop-blur-sm;
+}
+.card-hover {
+  @apply transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-card;
+}
+
+/* ---------- botoes ---------- */
+
+/* botao primario com gradiente */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rose-50 px-3 py-2 text-sm font-semibold text-rose-600 transition hover:bg-rose-100 active:scale-[0.98];
+}
+
+/* ---------- formularios ---------- */
+
+.input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10;
+}
+.label {
+  @apply mb-1.5 block text-sm font-medium text-slate-700;
+}
+
+/* ---------- badges ---------- */
+
+.badge {
+  @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+}
+.badge-green {
+  @apply bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/20;
+}
+.badge-amber {
+  @apply bg-amber-50 text-amber-700 ring-1 ring-inset ring-amber-600/20;
+}
+.badge-slate {
+  @apply bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-500/15;
+}
+.badge-rose {
+  @apply bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/20;
+}
+.badge-sky {
+  @apply bg-sky-50 text-sky-700 ring-1 ring-inset ring-sky-600/20;
+}
+
+/* ponto de status com leve pulso */
+.status-dot {
+  @apply h-2 w-2 rounded-full;
+}
+.status-dot-on {
+  @apply bg-emerald-500;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+.status-dot-off {
+  @apply bg-slate-300;
+}
+
+/* ---------- animacoes ---------- */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fadeUp 0.4s ease both;
+}
+
+/* skeleton shimmer para loadings */
+.skeleton {
+  @apply relative overflow-hidden rounded-lg bg-slate-200/70;
+}
+.skeleton::after {
+  content: "";
+  @apply absolute inset-0 -translate-x-full;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+  animation: shimmer 1.6s infinite;
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* ---------- scrollbar discreta ---------- */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply rounded-full bg-slate-300/80; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }

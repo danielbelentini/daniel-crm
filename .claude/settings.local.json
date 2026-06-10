@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:docs.uazapi.com)",
+      "WebSearch",
+      "WebFetch(domain:www.postman.com)",
+      "WebFetch(domain:serper.dev)",
+      "Bash(curl -s -m 15 \"https://docs.uazapi.com/\")",
+      "Bash(curl -s -m 20 \"https://docs.uazapi.com/assets/index-LXZq5bon.js\")",
+      "PowerShell(npm install --no-audit --no-fund)",
+      "Bash(grep -q \"OPENAI_API_KEY\" .env.local)",
+      "Bash(printf '\\\\n# ===== OpenAI \\(agente de IA - Fase 1\\) =====\\\\nOPENAI_API_KEY=\\\\nOPENAI_MODEL=gpt-4o-mini\\\\n')",
+      "PowerShell(git init -b main 2>&1 | Out-Null; git add -A; \"=== arquivos que serao commitados \\(amostra\\) ===\"; git status --porcelain | Select-Object -First 40; \"=== TOTAL ===\"; \\(git status --porcelain | Measure-Object\\).Count; \"=== checagem de seguranca: algum .env rastreado? ===\"; git ls-files --cached 2>$null | Select-String -Pattern \"\\\\.env\"; \"\\(se vazio acima, nenhum .env vai\\)\")",
+      "Bash(npx tsc *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)",
+      "Bash(git push *)",
+      "Bash(netstat -ano)",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\\\\n\" http://localhost:3000/login)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(taskkill //PID 9372 //F)",
+      "Bash(curl -s -o /dev/null -w \"  HTTP %{http_code} \\(redirect: %{redirect_url}\\)\\\\n\" http://localhost:3000/dashboard/configuracoes)",
+      "Bash(curl -s -w \"\\\\n  HTTP %{http_code}\\\\n\" http://localhost:3000/api/settings)",
+      "Bash(curl -s -o /dev/null -w \"login: HTTP %{http_code}\\\\n\" http://localhost:3000/login)",
+      "Bash(curl -s -w \"\\\\n  HTTP %{http_code}\\\\n\" -X POST http://localhost:3000/api/agente/simular -H \"Content-Type: application/json\" -d '{\"message\":\"oi\"}')",
+      "Bash(curl -s -o /dev/null -w \"  HTTP %{http_code}\\\\n\" http://localhost:3000/dashboard/agente)",
+      "Bash(curl -s -o /dev/null -w \"  HTTP %{http_code}\\\\n\" http://localhost:3000/dashboard/configuracoes)",
+      "Bash(npm run *)",
+      "PowerShell(npx tsc --noEmit)",
+      "Bash(cd /c/Users/gamer/Documents/sistemachatwoot && grep -n \"createAdminClient\\(\\)\" src/app/api/leads/bulk-send/route.ts src/app/api/agente/simular/route.ts src/app/api/leads/search/route.ts)",
+      "PowerShell(git add -A)",
+      "Bash(git commit -q -m ' *)",
+      "Bash(echo \"exit: $?\")",
+      "Bash(git -C \"C:\\\\Users\\\\gamer\\\\Documents\\\\sistemachatwoot\" status --short)",
+      "Bash(git -C \"C:\\\\Users\\\\gamer\\\\Documents\\\\sistemachatwoot\" rev-parse --abbrev-ref HEAD)"
+    ]
+  }
+}
